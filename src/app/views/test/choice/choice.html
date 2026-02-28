@@ -1,0 +1,23 @@
+<section class="container">
+    <div class="choice">
+        <div class="choice-content">
+            <h1 class="choice-content-title title">Выберите <span>тему теста</span></h1>
+            <p class="choice-content-text">Чтобы начать тест, выберите одну из предложенных ниже тем.</p>
+            @for (item of quizzes(); track item.id) {
+            <div class="choice-option" (click)="chooseQuiz(item.id)">
+                @if (item.results) {
+                <div class="choice-option-result">
+                    <div>Результат</div>
+                    <div>{{ item.results }}</div>
+                </div>
+                }
+                <div class="choice-option-text">{{ item.name }}</div>
+                <div class="choice-option-arrow"><img src="./assets/images/arrow.svg" alt="Arrow to right"></div>
+            </div>
+            }
+        </div>
+        <div class="choice-img">
+            <img src="./assets/images/choice.svg" alt="Choice image">
+        </div>
+    </div>
+</section>

@@ -1,0 +1,11 @@
+@use 'variables' as *;
+
+.footer {
+    padding: 40px 0;
+    text-align: center;
+}
+
+.footer-text {
+    font-size: 13px;
+    color: $retouch_color;
+}

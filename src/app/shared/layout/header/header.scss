@@ -1,0 +1,30 @@
+@use 'variables' as *;
+
+.header {
+    padding: 40px 0;
+    border-bottom: 1px solid $retouch_color;
+
+    .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+}
+
+.profile-img {
+    margin-right: 5px;
+}
+
+.profile-user {
+    font-size: 18px;
+}
+
+.profile-logout {
+    font-size: 12px;
+    cursor: pointer;
+}

@@ -1,0 +1,40 @@
+<section class="container">
+    @if (quiz()) {
+    <div class="test">
+        <p class="test-pre-title">{{quiz()?.name}}</p>
+        <div class="test-progress-bar">
+            @for (progressItem of quiz()?.questions; track progressItem.id; let i = $index) {
+            <div class="progress-bar-item" [class.active]="(i + 1) === currentQuestionIndex"
+                [class.complete]="currentQuestionIndex > (i + 1)">
+                <div class="progress-bar-item-circle"></div>
+                <div class="progress-bar-item-text">Вопрос {{i + 1}}</div>
+            </div>
+            }
+        </div>
+        <h1 class="test-question title"><span>Вопрос {{currentQuestionIndex}}:</span> {{activeQuestion.question}}</h1>
+        <div class="test-question-options">
+            @for (item of activeQuestion.answers; track item.id) {
+            <div class="test-question-option">
+                <input class="option-answer" id="answer-{{item.id}}" type="radio" name="answer" value="{{item.id}}"
+                    (change)="chosenAnswerId.set(item.id)" [checked]="chosenAnswerId() === item.id">
+                <label for="answer-{{item.id}}">{{item.answer}}</label>
+            </div>
+            }
+        </div>
+        <div class="test-actions">
+            <button class="test-actions-prev btn" [disabled]="currentQuestionIndex === 1"
+                (click)="move('prev')">Назад</button>
+            <div class="test-actions-time">
+                <span class="test-actions-time-text">Осталось времени:</span>
+                <div class="test-actions-time-clock">{{timerSeconds()}}</div>
+            </div>
+            <button class="test-actions-next btn" [disabled]="!chosenAnswerId()" (click)="move('next')">
+                {{currentQuestionIndex === quiz()?.questions?.length ? 'Завершить' : 'Далее'}}
+            </button>
+        </div>
+        <div class="test-action-skip-box">
+            <a class="test-action-skip" (click)="move('skip')">Пропустить вопрос &nbsp;&rang;</a>
+        </div>
+    </div>
+    }
+</section>

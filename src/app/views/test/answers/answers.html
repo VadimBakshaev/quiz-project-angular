@@ -1,0 +1,32 @@
+<section class="container">
+    <div class="answers">
+        @if (quiz()) {
+        <a routerLink="/result" class="answers-bread-crumbs-link">Результат прохождения теста &nbsp;&rang;</a>
+        <span class="answers-bread-crumbs-current">{{quiz()?.test?.name}}</span>
+        <h1 class="answers-title title"><span>Правильные ответы</span> к тесту</h1>
+        <span class="answers-author">Тест выполнил <span class="answers-user">{{user?.fullName}},
+                {{user?.email}}</span></span>
+        <div class="answers-box">
+            @for (question of quiz()?.test?.questions; track $index; let i = $index) {
+            <div class="answers-answer">
+                <span>Вопрос {{i + 1}}:</span> {{question.question}}
+            </div>
+            @for (answer of question.answers; track $index) {
+            @if(answer.correct !== undefined) {
+            <div class="answers-user-answer" [ngClass]="{'correct': answer.correct, 'uncorrect': !answer.correct}">
+                {{answer.answer}}
+            </div>
+            } @else {
+            <div class="answers-user-answer">
+                {{answer.answer}}
+            </div>
+            }
+            }
+            }
+        </div>
+        <div class="answers-link-box">
+            <a routerLink="/result" class="answers-back-link">Обратно к моему результату теста &nbsp;&rang;</a>
+        </div>
+        }
+    </div>
+</section>

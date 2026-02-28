@@ -1,0 +1,38 @@
+<section class="container">
+    <div class="form-box">
+        <div class="form-content">
+            <h1 class="form-content-title title">Регистрация</h1>
+            <form class="form" [formGroup]="signupForm">
+                <div class="form-group"
+                    [ngStyle]="{'border-color':name?.invalid&&(name?.dirty||name?.touched)?'red':''}">
+                    <input type="text" class="form-input" id="firstName" required formControlName="name">
+                    <label for="firstName" class="form-label">Имя</label>
+                </div>
+                <div class="form-group"
+                    [ngStyle]="{'border-color':lastName?.invalid&&(lastName?.dirty||lastName?.touched)?'red':''}">
+                    <input type="text" class="form-input" id="lastName" required formControlName="lastName">
+                    <label for="lastName" class="form-label">Фамилия</label>
+                </div>
+                <div class="form-group"
+                    [ngStyle]="{'border-color':email?.invalid&&(email?.dirty||email?.touched)?'red':''}">
+                    <input type="text" class="form-input" id="email" required formControlName="email">
+                    <label for="email" class="form-label">Электронная почта</label>
+                </div>
+                <div class="form-group"
+                    [ngStyle]="{'border-color':password?.invalid&&(password?.dirty||password?.touched)?'red':''}">
+                    <input type="text" class="form-input" id="password" required formControlName="password">
+                    <label for="password" class="form-label">Пароль</label>
+                </div>
+                <div class="form-agree">
+                    <input type="checkbox" id="agree" required formControlName="agree">
+                    <label for="agree">Я ознакомлен <a routerLink="">с правилами сайта</a></label>
+                </div>
+                <button class="form-btn btn" (click)="signup()" [disabled]="signupForm.invalid">Перейти к выбору теста</button>
+                <div class="form-link">Уже зарегистрированы? <a routerLink="/login">Войти</a></div>
+            </form>
+        </div>
+        <div class="form-img">
+            <img src="./assets/images/form.svg" alt="Form image">
+        </div>
+    </div>
+</section>
